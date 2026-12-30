@@ -1,0 +1,11 @@
+node_modules/
+.next/
+out/
+
+# Environment variables
+.env*
+!.env.example
+
+# Cache and OS files
+*.tsbuildinfo
+.DS_Store
