@@ -6,7 +6,7 @@ const formReady = /^[a-zA-Z0-9]+$/.test(formId) && formId !== 'YOUR_FORM_ID';
 type Status = 'idle' | 'sending' | 'sent' | 'error' | 'missing';
 export function ContactForm() {
   const [status, setStatus] = useState<Status>('idle');
-  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+  async function onSubmit(e: React.SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
     if (!formReady) { setStatus('missing'); return; }
     const form = e.currentTarget;
