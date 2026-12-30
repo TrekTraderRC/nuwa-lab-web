@@ -2,11 +2,11 @@
 import { createContext, useCallback, useContext, useEffect, useState } from 'react';
 
 type Theme = 'dark' | 'light';
-const ThemeContext = createContext<{ theme: Theme; toggle: () => void }>({ theme: 'dark', toggle: () => {} });
+const ThemeContext = createContext<{ theme: Theme; toggle: () => void }>({ theme: 'light', toggle: () => {} });
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setTheme] = useState<Theme>('dark');
+  const [theme, setTheme] = useState<Theme>('light');
   useEffect(() => {
-    const found = document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
+    const found = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
     // Reconcile React state with the pre-hydration theme selected by the user.
     setTheme(found);
   }, []);

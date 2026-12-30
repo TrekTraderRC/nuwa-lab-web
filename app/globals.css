@@ -587,3 +587,143 @@ html[data-theme="dark"] .hero-section .orbit-scene.nu-orbit-contrast .orbit-movi
 
 /* Do not animate if visitors request reduced motion. Existing component behavior stays intact. */
 
+/* NUWA Lab v1.0.1 | Meet Our Team — isolated page styles
+   Append to app/globals.css. No changes to Hero, Orbit or other pages. */
+.team-page-intro {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(76px, 9vw, 124px) 0 58px;
+  background:
+    radial-gradient(ellipse 46% 100% at 85% 6%, rgba(189,136,199,.13), transparent 80%),
+    radial-gradient(ellipse 35% 75% at 12% 90%, rgba(245,181,164,.12), transparent 84%),
+    var(--bg);
+}
+.team-page-heading {
+  text-align: center;
+  position: relative;
+}
+.team-page-heading .eyebrow {
+  display: block;
+  margin-bottom: 18px;
+}
+.team-page-heading h1 {
+  font-size: clamp(46px, 5.2vw, 74px);
+  line-height: 1.06;
+  letter-spacing: -.055em;
+  font-weight: 760;
+  margin: 0 0 20px;
+}
+.team-page-heading p {
+  font-size: clamp(14px, 1.4vw, 16px);
+  margin: 0 auto;
+  max-width: 580px;
+}
+.team-page-members {
+  position: relative;
+  padding: 14px 0 clamp(92px, 11vw, 150px);
+  background: var(--bg);
+}
+.team-members-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(20px, 2.8vw, 32px);
+  align-items: stretch;
+}
+.team-members-grid > * { min-width: 0; }
+.team-member-card {
+  height: 100%;
+  padding: clamp(16px, 2vw, 25px);
+  border-radius: 30px;
+  border: 1px solid rgba(255, 255, 255, .68);
+  background: linear-gradient(140deg, #fffaf9, #f9eef3 64%, #f5e7ee);
+  box-shadow:
+    12px 16px 29px rgba(139, 91, 130, .11),
+    -10px -11px 25px rgba(255, 255, 255, .95),
+    inset 1px 1px 1px rgba(255, 255, 255, .85),
+    inset -1px -1px 1px rgba(194, 146, 182, .09);
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+.team-member-card:hover {
+  transform: translateY(-5px);
+  box-shadow:
+    17px 24px 42px rgba(139, 91, 130, .14),
+    -10px -11px 25px rgba(255, 255, 255, .95),
+    inset 1px 1px 1px rgba(255,255,255,.85);
+}
+.team-member-portrait {
+  display: grid;
+  place-items: center;
+  border-radius: 23px;
+  overflow: hidden;
+  aspect-ratio: 1 / .91;
+  background:
+    radial-gradient(circle at 50% 39%, rgba(255,255,255,.90) 0%, rgba(253,242,246,.48) 48%, transparent 75%),
+    linear-gradient(147deg, #f5e6ef, #ead7e8);
+  box-shadow:
+    inset 6px 7px 16px rgba(149, 105, 148, .12),
+    inset -5px -6px 12px rgba(255,255,255,.74);
+}
+.team-member-image {
+  width: 82%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom center;
+  display: block;
+  filter: drop-shadow(0 15px 17px rgba(113, 69, 120, .09));
+}
+.team-member-details {
+  text-align: center;
+  padding: 25px 4px 8px;
+}
+.team-member-details h2 {
+  font-size: clamp(18px, 1.65vw, 23px);
+  margin: 0 0 9px;
+  color: var(--text);
+  font-weight: 690;
+  letter-spacing: -.025em;
+}
+.team-member-details p {
+  margin: 0;
+  line-height: 1.5;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+/* Dark mode is deliberately subdued and neutral, rather than bright neon. */
+html[data-theme="dark"] .team-page-intro {
+  background:
+    radial-gradient(ellipse 45% 90% at 80% 0%, rgba(154,118,165,.095),transparent 85%),
+    var(--bg);
+}
+html[data-theme="dark"] .team-member-card {
+  border-color: rgba(189,164,203,.13);
+  background: linear-gradient(148deg, #211b2b, #171322 83%);
+  box-shadow:
+    13px 16px 34px rgba(2,1,8,.25),
+    -7px -8px 26px rgba(73,53,87,.09),
+    inset 1px 1px 0 rgba(255,255,255,.06),
+    inset -1px -1px 0 rgba(0,0,0,.2);
+}
+html[data-theme="dark"] .team-member-card:hover {
+  box-shadow: 18px 23px 46px rgba(0,0,0,.32), inset 1px 1px 0 rgba(255,255,255,.08);
+}
+html[data-theme="dark"] .team-member-portrait {
+  background:
+    radial-gradient(circle at 50% 34%, rgba(133,104,151,.21),transparent 74%),
+    linear-gradient(140deg,#30263a,#251c30);
+  box-shadow: inset 5px 6px 17px rgba(0,0,0,.22), inset -3px -3px 11px rgba(255,255,255,.025);
+}
+html[data-theme="dark"] .team-member-image { filter: brightness(.90) saturate(.72) drop-shadow(0 14px 20px rgba(0,0,0,.12)); }
+@media(max-width: 960px) {
+  .team-members-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media(max-width: 620px) {
+  .team-page-intro { padding: 70px 0 40px; }
+  .team-page-heading h1 { font-size: clamp(42px, 11vw, 56px); }
+  .team-page-members { padding-bottom: 85px; }
+  .team-members-grid { grid-template-columns: 1fr; gap: 22px; }
+  .team-member-card { max-width: 430px; margin: 0 auto; }
+}
+@media(prefers-reduced-motion: reduce) {
+  .team-member-card { transition: none !important; }
+}
+
